@@ -11,3 +11,6 @@ supabase/.temp
 supabase/.branches
 tools/local-backend/.data
 .playwright-mcp
+
+# Notas personales y claves: nunca se suben.
+privado/

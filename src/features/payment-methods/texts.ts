@@ -1,0 +1,18 @@
+export const METHOD_TEXTS = {
+  title: 'Medios de pago',
+  add: 'Nuevo medio de pago',
+  edit: 'Editar medio de pago',
+  name: 'Nombre',
+  type: 'Tipo',
+  types: { cash: 'Efectivo', debit: 'Débito', wallet: 'Billetera', credit: 'Tarjeta de crédito' },
+  owner: 'De quién es',
+  sharedOwner: 'De los dos',
+  closingDay: 'Día de cierre',
+  dueDay: 'Día de vencimiento',
+  dayError: 'Escribí un día del 1 al 31',
+  daysHint: 'Con esto se propone en qué mes cae la primera cuota.',
+  cardDetail: (closing: number, due: number) => `Cierra el ${closing} y vence el ${due}`,
+  archive: 'Ocultar',
+  restore: 'Mostrar de nuevo',
+  hidden: 'Oculto',
+} as const

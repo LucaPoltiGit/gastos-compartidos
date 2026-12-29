@@ -1,0 +1,11 @@
+.badge {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  place-items: center;
+  border: 2px solid;
+  border-radius: var(--radius-full);
+  font-size: var(--font-title);
+  line-height: 1;
+}

@@ -1,0 +1,53 @@
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  overflow-y: auto;
+  height: 100dvh;
+  flex-direction: column;
+  padding: var(--space-6) var(--space-4);
+  border-right: 1px solid var(--color-border);
+  gap: var(--space-5);
+}
+
+.brand {
+  padding-left: var(--space-3);
+  color: var(--color-primary);
+  font-size: var(--font-page);
+  font-weight: var(--weight-bold);
+}
+
+.local {
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  font-weight: var(--weight-regular);
+}
+
+.sidebar > a {
+  padding-inline: var(--space-3);
+  white-space: nowrap;
+}
+
+.item {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-small);
+  gap: var(--space-3);
+}
+
+.item:hover {
+  background: var(--color-hover);
+}
+
+.item[aria-current='page'] {
+  background: var(--color-selected);
+  color: var(--color-primary);
+  font-weight: var(--weight-bold);
+}
+
+.files {
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}

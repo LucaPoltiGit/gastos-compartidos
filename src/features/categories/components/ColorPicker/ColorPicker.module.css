@@ -1,0 +1,30 @@
+.legend {
+  margin-bottom: var(--space-1);
+  font-size: var(--font-small);
+  font-weight: var(--weight-medium);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-2);
+  grid-template-columns: repeat(5, var(--touch-target));
+}
+
+.option {
+  position: relative;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 6px solid var(--color-surface);
+  border-radius: var(--radius-full);
+  background: currentcolor;
+  cursor: pointer;
+}
+
+.option:has(:checked) {
+  box-shadow: 0 0 0 3px var(--color-text);
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 5px;
+}

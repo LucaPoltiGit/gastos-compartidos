@@ -1,0 +1,15 @@
+{
+  "name": "gastos-local-backend",
+  "private": true,
+  "type": "module",
+  "description": "Supabase de mentira para probar en la PC. No es parte de la app ni se publica.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "types": "node generate-types.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "ws": "^8.23.4"
+  }
+}

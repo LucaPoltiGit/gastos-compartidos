@@ -1,0 +1,31 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.groups {
+  display: grid;
+  align-items: start;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+}
+
+.total {
+  font-size: clamp(1.75rem, 7vw, 2.25rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+}
+
+.summary {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  cursor: pointer;
+  font-weight: var(--weight-medium);
+}
+
+.month {
+  display: flex;
+  justify-content: flex-start;
+}

@@ -1,0 +1,8 @@
+.link:hover {
+  background: var(--color-hover);
+}
+
+.link [data-kind='income'] {
+  color: var(--color-income);
+  font-weight: var(--weight-medium);
+}

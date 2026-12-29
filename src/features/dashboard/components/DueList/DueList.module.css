@@ -1,0 +1,4 @@
+.overdue {
+  color: var(--color-warning);
+  font-weight: var(--weight-medium);
+}

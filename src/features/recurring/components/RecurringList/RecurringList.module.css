@@ -1,0 +1,29 @@
+.overdue {
+  color: var(--color-warning);
+  font-size: var(--font-small);
+  font-weight: var(--weight-medium);
+}
+
+.paid {
+  display: inline-flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-income);
+  font-weight: var(--weight-medium);
+}
+
+@media (max-width: 480px) {
+  .row {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .row > :first-child {
+    flex-basis: 60%;
+  }
+
+  .row > :nth-child(3) {
+    margin-right: auto;
+  }
+}

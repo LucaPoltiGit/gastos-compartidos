@@ -1,0 +1,29 @@
+.legend {
+  display: flex;
+  gap: var(--space-4);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend li::before {
+  width: var(--space-3);
+  height: var(--space-3);
+  border-radius: 3px;
+  background: var(--color-income);
+  content: '';
+}
+
+.legend [data-kind='expense']::before {
+  background: repeating-linear-gradient(
+    45deg,
+    var(--color-expense) 0 3px,
+    var(--color-surface) 3px 4px
+  );
+}

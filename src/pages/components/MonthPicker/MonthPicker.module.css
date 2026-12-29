@@ -1,0 +1,17 @@
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+}
+
+.month {
+  min-width: 15ch;
+  font-weight: var(--weight-medium);
+  text-align: center;
+}

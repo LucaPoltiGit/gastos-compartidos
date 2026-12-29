@@ -1,0 +1,10 @@
+.form {
+  display: grid;
+  align-items: end;
+  gap: var(--space-3);
+  grid-template-columns: 1fr auto;
+}
+
+.form > :nth-child(3) {
+  grid-column: 1 / -1;
+}

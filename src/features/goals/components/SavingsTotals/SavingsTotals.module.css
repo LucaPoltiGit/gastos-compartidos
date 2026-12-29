@@ -1,0 +1,19 @@
+.totals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-6);
+}
+
+.title {
+  width: 100%;
+  color: var(--color-text-muted);
+  font-size: var(--font-body);
+}
+
+.amount {
+  color: var(--color-saving);
+  font-size: clamp(1.75rem, 7vw, 2.5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}

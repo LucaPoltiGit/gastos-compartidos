@@ -1,0 +1,26 @@
+.summary {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font-size: var(--font-small);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.table {
+  width: 100%;
+  font-size: var(--font-small);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+  text-align: right;
+}
+
+.table th:first-child {
+  text-align: left;
+}

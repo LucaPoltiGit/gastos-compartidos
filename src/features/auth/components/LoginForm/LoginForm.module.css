@@ -1,0 +1,10 @@
+.form {
+  display: grid;
+  width: min(100%, 380px);
+  gap: var(--space-4);
+}
+
+.subtitle {
+  margin-top: var(--space-1);
+  color: var(--color-text-muted);
+}

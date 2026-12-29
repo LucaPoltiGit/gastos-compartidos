@@ -1,0 +1,41 @@
+.list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.item {
+  display: grid;
+  min-height: var(--touch-target);
+  align-content: center;
+  gap: var(--space-1) var(--space-3);
+  grid-template-columns: 1fr auto;
+}
+
+.item:hover .name {
+  text-decoration: underline;
+}
+
+.name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.percent {
+  display: inline-block;
+  min-width: 4ch;
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+  text-align: right;
+}
+
+.bar {
+  min-width: 3px;
+  height: var(--space-3);
+  border-radius: 0 var(--space-1) var(--space-1) 0;
+  grid-column: 1 / -1;
+}
+
+.empty {
+  color: var(--color-text-muted);
+}

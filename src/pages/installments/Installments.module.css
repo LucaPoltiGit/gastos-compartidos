@@ -1,0 +1,19 @@
+.total {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.1;
+}
+
+.note {
+  margin-top: calc(var(--space-3) * -1);
+  color: var(--color-text-muted);
+  font-size: var(--font-small);
+}
+
+.summary {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  cursor: pointer;
+  font-weight: var(--weight-medium);
+}

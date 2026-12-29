@@ -1,0 +1,75 @@
+/* Único lugar con valores de color, espacio y tipografía.
+   light-dark() usa el primero en modo claro y el segundo en oscuro. */
+:root {
+  color-scheme: light dark;
+
+  --color-bg: light-dark(#f7f5f0, #171a18);
+  --color-surface: light-dark(#ffffff, #212623);
+  --color-text: light-dark(#1f2a25, #eef1ec);
+  --color-text-muted: light-dark(#5c6962, #a9b5ae);
+  --color-border: light-dark(#dddcd3, #38403b);
+  --color-primary: light-dark(#1f6b54, #7ccfb0);
+  --color-on-primary: light-dark(#ffffff, #10231c);
+  --color-income: light-dark(#1f6b54, #7ccfb0);
+  --color-expense: light-dark(#b0452f, #f09a84);
+  --color-saving: light-dark(#3d5fa8, #9db7f0);
+  --color-warning: light-dark(#8a5a00, #ebc06a);
+  /* Borde de campos y controles: necesita 3:1, más que un borde decorativo. */
+  --color-control: light-dark(#7d8982, #7f8c84);
+  --color-overlay: light-dark(rgb(31 42 37 / 45%), rgb(0 0 0 / 60%));
+  --color-hover: color-mix(in srgb, var(--color-text) 6%, transparent);
+  --color-selected: color-mix(in srgb, var(--color-primary) 14%, var(--color-surface));
+
+  --category-1: light-dark(#2f7d4f, #6fc492);
+  --category-2: light-dark(#c4552d, #f08e68);
+  --category-3: light-dark(#2f74b5, #7bb5ea);
+  --category-4: light-dark(#8a6a1f, #c9a766);
+  --category-5: light-dark(#a67c00, #e3bc4e);
+  --category-6: light-dark(#b8406a, #ee8cab);
+  --category-7: light-dark(#7450b8, #b49beb);
+  --category-8: light-dark(#0f8490, #58c2cc);
+  --category-9: light-dark(#a8459b, #db8fd2);
+  --category-10: light-dark(#66706b, #a3aea8);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-small: 8px;
+  --radius-medium: 14px;
+  --radius-large: 22px;
+  --radius-full: 999px;
+
+  --shadow-raised: 0 8px 28px light-dark(rgb(31 42 37 / 16%), rgb(0 0 0 / 45%));
+
+  /* Redondeada donde el sistema la tiene: es cálida y no hay que descargar nada. */
+  --font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Segoe UI Variable Text', 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-small: 0.875rem;
+  --font-body: 1rem;
+  --font-title: 1.125rem;
+  --font-page: 1.5rem;
+  --font-amount: clamp(2.5rem, 11vw, 3.5rem);
+  --weight-regular: 400;
+  --weight-medium: 600;
+  --weight-bold: 700;
+
+  --touch-target: 44px;
+  --bottom-nav-height: 64px;
+  --sidebar-width: 232px;
+  --content-width: 1160px;
+  --form-width: 560px;
+  --motion-fast: 160ms;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

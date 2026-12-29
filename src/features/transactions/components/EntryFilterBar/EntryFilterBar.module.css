@@ -1,0 +1,27 @@
+.bar {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.filters summary {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  cursor: pointer;
+  font-weight: var(--weight-medium);
+}
+
+.filters summary::before {
+  width: var(--space-5);
+  content: '▸';
+}
+
+.filters[open] summary::before {
+  content: '▾';
+}
+
+.selects {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+}

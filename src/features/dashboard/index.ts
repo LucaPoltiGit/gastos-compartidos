@@ -1,0 +1,7 @@
+export { AvailableCard } from './components/AvailableCard/AvailableCard'
+export { describeComparison } from './components/AvailableCard/describeComparison'
+export { CategoryBars } from './components/CategoryBars/CategoryBars'
+export { DueList } from './components/DueList/DueList'
+export { EvolutionChart } from './components/EvolutionChart/EvolutionChart'
+export { useYearTotals } from './hooks/useYearTotals'
+export { DASHBOARD_TEXTS } from './texts'

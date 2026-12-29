@@ -1,0 +1,31 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 720px;
+  gap: var(--space-5);
+}
+
+.label {
+  color: var(--color-text-muted);
+  font-size: var(--font-body);
+}
+
+.total {
+  font-size: clamp(1.75rem, 8vw, 2.5rem);
+  font-weight: var(--weight-bold);
+  line-height: 1.2;
+}
+
+.summary {
+  display: flex;
+  min-height: var(--touch-target);
+  align-items: center;
+  cursor: pointer;
+  font-weight: var(--weight-medium);
+}
+
+.paused {
+  min-height: var(--touch-target);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

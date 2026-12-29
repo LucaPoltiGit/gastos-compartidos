@@ -1,0 +1,8 @@
+/* Guardar queda siempre a mano, aun con el teclado abierto. */
+.footer {
+  position: sticky;
+  z-index: 1;
+  bottom: 0;
+  padding: var(--space-3) 0;
+  background: var(--color-bg);
+}

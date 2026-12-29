@@ -1,0 +1,16 @@
+export const CATEGORY_TEXTS = {
+  title: 'Categorías',
+  add: 'Nueva categoría',
+  edit: 'Editar categoría',
+  name: 'Nombre',
+  icon: 'Ícono',
+  iconHint: 'Un emoji, por ejemplo 🐶',
+  color: 'Color',
+  colorOption: (index: number) => `Color ${index}`,
+  kind: 'Tipo',
+  kinds: { expense: 'Gastos', income: 'Ingresos' },
+  archive: 'Ocultar',
+  restore: 'Mostrar de nuevo',
+  archived: 'Oculta. Los movimientos que ya la usan no cambian.',
+  saved: 'Categoría guardada',
+} as const

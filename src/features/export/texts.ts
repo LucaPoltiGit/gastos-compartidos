@@ -1,0 +1,15 @@
+export const EXPORT_TEXTS = {
+  title: 'Exportar a Excel',
+  description: 'Un archivo con Resumen, Movimientos, Cuotas, Metas y Deudas. Se abre en Excel y en Google Sheets.',
+  period: 'Período',
+  periods: { month: 'Un mes', year: 'Un año', range: 'Un rango' },
+  month: 'Mes',
+  year: 'Año',
+  from: 'Desde',
+  to: 'Hasta',
+  submit: 'Descargar Excel',
+  submitting: 'Armando el archivo…',
+  done: (name: string) => `Descargamos ${name}`,
+  note: 'Metas y Deudas muestran cómo están hoy. De los meses archivados quedan solo los totales del Resumen.',
+  fileName: (from: string, to: string) => (from === to ? `gastos-${from}.xlsx` : `gastos-${from}-a-${to}.xlsx`),
+} as const

@@ -1,0 +1,13 @@
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-4);
+  border: 1px dashed var(--color-control);
+  border-radius: var(--radius-medium);
+}
+
+.description {
+  max-width: 52ch;
+  color: var(--color-text-muted);
+}

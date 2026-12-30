@@ -1,12 +1,26 @@
+import { UPCOMING_DUE_DAYS } from '@/shared/config/limits'
+import { INSTALLMENT_FIELD_TEXTS } from '@/shared/texts/installments'
+
 export const LOAN_TEXTS = {
+  ...INSTALLMENT_FIELD_TEXTS,
   title: 'Deudas',
   add: 'Nueva deuda',
   edit: 'Editar deuda',
   groups: { owed_to_us: 'Nos deben', we_owe: 'Debemos' },
-  direction: 'Qué pasó',
-  directions: { owed_to_us: 'Prestamos', we_owe: 'Nos prestaron' },
-  person: { owed_to_us: 'A quién', we_owe: 'Quién' },
+  direction: 'Quién debe',
+  person: { owed_to_us: 'Quién nos debe', we_owe: 'A quién le debemos' },
+  origin: 'Qué es',
+  origins: { pending: 'Pago pendiente', cash: 'Plata prestada' },
+  originHints: {
+    pending: 'Por ejemplo, algo que otro pagó con su tarjeta. El disponible cambia recién cuando marcan cada pago.',
+    cash: 'Alguien dio la plata en mano. Cambia el disponible desde la fecha del préstamo.',
+  },
+  occurredOn: { pending: 'Anotado el', cash: 'Fecha del préstamo' },
   dueOn: 'Fecha acordada (opcional)',
+  dueHint: `Con fecha, aparece en Inicio ${UPCOMING_DUE_DAYS} días antes.`,
+  firstDue: 'Vence la primera',
+  firstDueHint: `Las demás, el mismo día de cada mes. Aparecen en Inicio ${UPCOMING_DUE_DAYS} días antes.`,
+  next: (number: number, count: number, amount: string) => `Cuota ${number} de ${count}: ${amount}`,
   remaining: (amount: string) => `Faltan ${amount}`,
   ofTotal: (paid: string, total: string) => `${paid} de ${total} pagados`,
   due: (date: string) => `Quedaron para ${date}`,
@@ -30,5 +44,5 @@ export const LOAN_TEXTS = {
   deletePaymentTitle: '¿Borrar este pago?',
   deletePaymentMessage: 'Lo que falta de la deuda vuelve a subir.',
   emptyTitle: 'No hay deudas con nadie',
-  emptyDescription: 'Si le prestan plata a alguien o les prestan, anótenlo acá. No cuenta como gasto y ven cuánto falta.',
+  emptyDescription: 'Anoten lo que le deben a alguien o lo que les deben, en un pago o en cuotas. La app les recuerda cada vencimiento.',
 } as const

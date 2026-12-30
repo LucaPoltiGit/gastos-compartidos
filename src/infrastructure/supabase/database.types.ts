@@ -412,6 +412,8 @@ export type Database = {
           due_on: string | null
           household_id: string
           id: string
+          installments_count: number
+          moves_cash: boolean
           occurred_on: string
           person_name: string
         }
@@ -423,6 +425,8 @@ export type Database = {
           due_on?: string | null
           household_id?: string
           id?: string
+          installments_count?: number
+          moves_cash?: boolean
           occurred_on: string
           person_name: string
         }
@@ -434,6 +438,8 @@ export type Database = {
           due_on?: string | null
           household_id?: string
           id?: string
+          installments_count?: number
+          moves_cash?: boolean
           occurred_on?: string
           person_name?: string
         }
@@ -820,6 +826,8 @@ export type Database = {
           due_on: string | null
           household_id: string | null
           id: string | null
+          installments_count: number | null
+          moves_cash: boolean | null
           occurred_on: string | null
           paid_cents: number | null
           person_name: string | null

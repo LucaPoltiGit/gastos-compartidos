@@ -1,9 +1,8 @@
 import { formatShortMonth } from '@/domain/dates'
 import { buildSchedule } from '@/domain/installments'
-import { formatMoney } from '@/domain/money'
+import { formatMoney, totalCents } from '@/domain/money'
 import { MAX_INSTALLMENTS } from '@/shared/config/limits'
 import type { MovementValues } from '../../schemas/movementSchema'
-import { totalCents } from '../../schemas/totalCents'
 import { TRANSACTION_TEXTS as TEXTS } from '../../texts'
 
 /** "3 cuotas de $ 1.000, de dic 26 a feb 27". Null mientras falten datos. */

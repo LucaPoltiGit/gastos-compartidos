@@ -8,9 +8,11 @@ import { centsField, currencyField } from './fields'
 const loanSchema = z.object({
   id: z.string(), person_name: z.string(), direction: z.enum(['owed_to_us', 'we_owe']), amount_cents: centsField,
   paid_cents: centsField, currency: currencyField, occurred_on: z.string(), due_on: z.string().nullable(),
+  installments_count: z.int(), moves_cash: z.boolean(),
 }).transform((row): Loan => ({
   id: row.id, personName: row.person_name, direction: row.direction, amountCents: row.amount_cents,
   paidCents: row.paid_cents, currency: row.currency, occurredOn: row.occurred_on, dueOn: row.due_on,
+  count: row.installments_count, movesCash: row.moves_cash,
 }))
 
 export const fetchLoans = (): Promise<Loan[]> =>

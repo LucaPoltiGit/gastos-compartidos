@@ -2,7 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
 import type { DateString } from '@/domain/dates'
 import { loanStatus, type Loan } from '@/domain/loans'
-import { formatMoney } from '@/domain/money'
+import { formatEditable, formatMoney } from '@/domain/money'
 import { CURRENCY_SYMBOLS } from '@/shared/config/currencies'
 import form from '@/shared/styles/form.module.css'
 import { COMMON_TEXTS } from '@/shared/texts/common'
@@ -21,10 +21,11 @@ interface PaymentFormProps {
 
 export function PaymentForm({ loan, today, onSaved }: PaymentFormProps) {
   const create = useCreatePayment()
+  const { remainingCents, next } = loanStatus(loan, today)
   const { register, control, handleSubmit, formState: { errors } } = useForm({
-    resolver: zodResolver(paymentSchema(loan)), defaultValues: { cents: '', date: today },
+    resolver: zodResolver(paymentSchema(loan)), defaultValues: { cents: next ? formatEditable(next.remainingCents) : '', date: today },
   })
-  const remaining = formatMoney({ cents: loanStatus(loan, today).remainingCents, currency: loan.currency })
+  const remaining = formatMoney({ cents: remainingCents, currency: loan.currency })
 
   return (
     <form

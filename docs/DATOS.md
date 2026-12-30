@@ -18,7 +18,7 @@ Todas tienen `id`, `created_at` y `household_id`, salvo que se indique otra cosa
 | `budgets` | Límite mensual | `category_id`, `month`, `limit_cents`, `currency` |
 | `goals` | Metas | `name`, `target_cents`, `currency`, `deadline`, `icon`, `completed_at` |
 | `savings_movements` | Aportes y retiros | `goal_id` (opcional), `direction`, `amount_cents`, `currency`, `cost_ars_cents` (si se compraron dólares), `occurred_on` |
-| `loans` | Deudas con otras personas | `person_name`, `direction` (`owed_to_us`, `we_owe`), `amount_cents`, `currency`, `occurred_on`, `due_on` |
+| `loans` | Deudas con otras personas | `person_name`, `direction` (`owed_to_us`, `we_owe`), `amount_cents`, `currency`, `occurred_on`, `due_on`, `installments_count`, `moves_cash` |
 | `loan_payments` | Pagos de esas deudas | `loan_id`, `amount_cents`, `occurred_on` |
 | `monthly_summaries` | Totales de meses archivados | `month`, `kind`, `category_id`, `currency`, `total_cents` |
 | `archives` | Registro de archivados | `cutoff_date`, `row_counts`, `checksum`, `file_name`, `created_by` |
@@ -54,6 +54,14 @@ disponible = ingresos
 - Se muestra desglosado, nunca como un número sin explicación.
 - La compra de dólares descuenta pesos por `cost_ars_cents` y suma dólares al ahorro.
 - "Disponible" es el resultado de lo cargado, **no el saldo del banco**. La interfaz lo aclara.
+
+### Deudas en cuotas y pagos pendientes
+
+- Con varias cuotas, `due_on` es el vencimiento de la primera y es obligatorio. Las demás vencen el mismo día de los meses siguientes, o el último día si no existe.
+- Las cuotas no se guardan: se calculan. Los pagos las cubren en orden y pueden ser parciales.
+- **Pago pendiente** (`moves_cash = false`): al anotarlo no entró ni salió plata, por ejemplo una compra que un tercero pagó con su tarjeta. Cuentan solo los pagos, en el renglón "Préstamos".
+- **Plata prestada** (`moves_cash = true`): cuenta desde la fecha del préstamo, y después cada pago.
+- Los pagos nunca se marcan solos. Inicio avisa lo que hay que pagar y cobrar 15 días antes, y lo atrasado.
 
 ### Metas
 

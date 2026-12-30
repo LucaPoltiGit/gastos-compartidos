@@ -7,7 +7,7 @@ import list from '@/shared/styles/list.module.css'
 import { DASHBOARD_TEXTS as TEXTS } from '../../texts'
 import styles from './DueList.module.css'
 
-const PATHS = { recurring: ROUTES.recurring, card: ROUTES.installments, loan: ROUTES.loans } as const
+const PATHS = { recurring: ROUTES.recurring, card: ROUTES.installments, loan: ROUTES.loans, collection: ROUTES.loans } as const
 
 export function DueList({ dues, today }: { dues: Due[]; today: DateString }) {
   if (dues.length === 0) return <p className={list.detail}>{TEXTS.noUpcoming}</p>
@@ -21,7 +21,7 @@ export function DueList({ dues, today }: { dues: Due[]; today: DateString }) {
               <div className={list.main}>
                 <p className={list.title}>{due.name}</p>
                 <p className={list.detail}>
-                  {TEXTS.sources[due.source]}, <span className={due.isOverdue ? styles.overdue : undefined}>
+                  {TEXTS.sources[due.source]}, {due.installment && `${TEXTS.installment(due.installment.number, due.installment.count)}, `}<span className={due.isOverdue ? styles.overdue : undefined}>
                     {(due.isOverdue ? TEXTS.overdue(date) : TEXTS.due(date)).toLowerCase()}
                   </span>
                 </p>

@@ -97,6 +97,8 @@ Quién nos debe y a quién le debemos, con pagos parciales y fecha acordada.
 
 **Listo cuando:** un pago parcial baja lo que falta, y prestar plata no figura como gasto.
 
+**Agregado el 29/12/2026:** deudas en cuotas y pagos pendientes, con aviso en Inicio. Publicado el mismo día, con la migración `20261229000100_loan_installments.sql` aplicada en la base real.
+
 ### [ ] 9. Exportar a Excel
 
 Desde la PC, por mes, año o rango. Hojas: Resumen, Movimientos, Cuotas, Metas y Deudas. Con formato, filtros y totales con fórmulas.

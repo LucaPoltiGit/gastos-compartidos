@@ -1,4 +1,7 @@
+import { INSTALLMENT_FIELD_TEXTS } from '@/shared/texts/installments'
+
 export const TRANSACTION_TEXTS = {
+  ...INSTALLMENT_FIELD_TEXTS,
   title: 'Movimientos',
   kind: 'Tipo de movimiento',
   kinds: { expense: 'Gasto', income: 'Ingreso' },
@@ -12,18 +15,13 @@ export const TRANSACTION_TEXTS = {
   note: 'Nota (opcional)',
   noteHint: 'Pagar el resumen de la tarjeta no se carga: cada cuota ya cuenta en su mes.',
   chooseMethod: 'Elegí un medio de pago',
-  count: 'Cuotas',
-  countError: 'Escribí un número del 1 al 60',
   firstMonth: 'Primera cuota',
   firstMonthHint: 'Según el cierre. Cambialo si no coincide.',
-  amountMode: 'El monto es',
-  amountModes: { total: 'El total', installment: 'Cada cuota' },
   single: (month: string, amount: string) => `Un pago de ${amount} en ${month}.`,
   equal: (count: number, amount: string, from: string, to: string) => `${count} cuotas de ${amount}, de ${from} a ${to}.`,
   uneven: (count: number, high: string, low: string, from: string, to: string) =>
     `${count} cuotas de ${low}, de ${from} a ${to}. Las primeras son de ${high} para que la suma dé exacta.`,
   total: 'Total',
-  tooLarge: 'Ese monto es demasiado grande',
   installment: (number: number, count: number) => `cuota ${number} de ${count}`,
   noNote: 'Sin nota',
   filters: 'Filtros',

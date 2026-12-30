@@ -1,35 +1,26 @@
 import type { DateString } from '../dates'
-import type { Currency } from '../money'
-
-export type LoanDirection = 'owed_to_us' | 'we_owe'
-
-export interface Loan {
-  id: string
-  personName: string
-  direction: LoanDirection
-  amountCents: number
-  paidCents: number
-  currency: Currency
-  occurredOn: DateString
-  dueOn: DateString | null
-}
+import type { Loan } from './loan'
+import { pendingInstallments, type LoanInstallment } from './loanInstallments'
 
 export interface LoanStatus {
   remainingCents: number
   percent: number
   isSettled: boolean
   isOverdue: boolean
+  /** La próxima cuota sin cubrir. Null si está saldada. */
+  next: LoanInstallment | null
 }
 
 const PERCENT = 100
 
 export function loanStatus(loan: Loan, today: DateString): LoanStatus {
   const remainingCents = loan.amountCents - loan.paidCents
-  const isSettled = remainingCents <= 0
+  const next = pendingInstallments(loan)[0] ?? null
   return {
     remainingCents,
     percent: Math.floor((loan.paidCents * PERCENT) / loan.amountCents),
-    isSettled,
-    isOverdue: !isSettled && loan.dueOn !== null && loan.dueOn < today,
+    isSettled: remainingCents <= 0,
+    isOverdue: Boolean(next?.dueOn && next.dueOn < today),
+    next,
   }
 }

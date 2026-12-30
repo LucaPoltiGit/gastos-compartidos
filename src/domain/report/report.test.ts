@@ -19,7 +19,7 @@ const data: ReportData = {
   ],
   plans: [],
   goals: [{ id: 'g', name: 'Viaje', icon: '', targetCents: 1000, currency: 'USD', deadline: null, completedAt: null, savedCents: 250 }],
-  loans: [{ id: 'l', personName: 'Ana', direction: 'we_owe', amountCents: 900, paidCents: 300, currency: 'ARS', occurredOn: '2026-12-01', dueOn: null }],
+  loans: [{ id: 'l', personName: 'Ana', direction: 'we_owe', amountCents: 900, paidCents: 300, currency: 'ARS', occurredOn: '2026-12-01', dueOn: null, count: 1, movesCash: true }],
 }
 const references = {
   categories: [{ id: 'c', name: 'Comida', icon: '', colorToken: '', kind: 'expense' as const, isArchived: false }], methods: [], members: [],

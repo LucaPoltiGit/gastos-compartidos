@@ -1,11 +1,10 @@
 import { z } from 'zod'
-import { CURRENCIES, parseMoney } from '@/domain/money'
+import { CURRENCIES, isValidCount, parseMoney, totalCents } from '@/domain/money'
 import { ENTRY_KINDS, SCOPES, type PaymentMethod } from '@/domain/ledger'
-import { MAX_AMOUNT_CENTS, MAX_INSTALLMENTS, MAX_NOTE_LENGTH } from '@/shared/config/limits'
+import { MAX_AMOUNT_CENTS, MAX_NOTE_LENGTH } from '@/shared/config/limits'
 import { COMMON_TEXTS } from '@/shared/texts/common'
 import { TRANSACTION_TEXTS as TEXTS } from '../texts'
 import type { MovementInput } from '../types'
-import { totalCents } from './totalCents'
 
 /** Lo que hay en los campos, tal como se escribe. También es la forma del borrador guardado. */
 export const movementValuesSchema = z.object({
@@ -23,8 +22,6 @@ export const movementValuesSchema = z.object({
   firstDueMonth: z.string(),
 })
 export type MovementValues = z.infer<typeof movementValuesSchema>
-
-const isValidCount = (count: string) => /^\d{1,2}$/.test(count) && Number(count) >= 1 && Number(count) <= MAX_INSTALLMENTS
 
 function toMovement(values: MovementValues, isCredit: boolean): MovementInput {
   const common = {

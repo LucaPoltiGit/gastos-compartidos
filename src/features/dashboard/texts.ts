@@ -22,5 +22,6 @@ export const DASHBOARD_TEXTS = {
   noUpcoming: 'No vence nada en los próximos 15 días.',
   overdue: (date: string) => `Venció ${date}`,
   due: (date: string) => `Vence ${date}`,
-  sources: { recurring: 'Gasto fijo', card: 'Resumen de tarjeta', loan: 'Deuda' },
+  sources: { recurring: 'Gasto fijo', card: 'Resumen de tarjeta', loan: 'Hay que pagarle', collection: 'Nos tiene que pagar' },
+  installment: (number: number, count: number) => `cuota ${number} de ${count}`,
 } as const

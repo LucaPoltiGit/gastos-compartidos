@@ -14,14 +14,14 @@ interface LoanCardProps {
   onPay: (loan: Loan) => void
 }
 
-function describeDue({ dueOn }: Loan, isOverdue: boolean, today: DateString): string {
+function describeDue(dueOn: DateString | null, isOverdue: boolean, today: DateString): string {
   if (!dueOn) return TEXTS.noDue
   const date = formatRelativeDate(dueOn, today).toLowerCase()
   return isOverdue ? TEXTS.overdue(date) : TEXTS.due(date)
 }
 
 export function LoanCard({ loan, today, onEdit, onPay }: LoanCardProps) {
-  const { remainingCents, percent, isSettled, isOverdue } = loanStatus(loan, today)
+  const { remainingCents, percent, isSettled, isOverdue, next } = loanStatus(loan, today)
   const money = (cents: number) => formatMoney({ cents, currency: loan.currency })
   return (
     <li className={styles.card}>
@@ -34,7 +34,8 @@ export function LoanCard({ loan, today, onEdit, onPay }: LoanCardProps) {
       <div className={styles.footer}>
         <div className={styles.detail}>
           <p>{TEXTS.ofTotal(money(loan.paidCents), money(loan.amountCents))}</p>
-          {!isSettled && <p data-overdue={isOverdue}>{describeDue(loan, isOverdue, today)}</p>}
+          {next && loan.count > 1 && <p>{TEXTS.next(next.number, loan.count, money(next.remainingCents))}</p>}
+          {next && <p data-overdue={isOverdue}>{describeDue(next.dueOn, isOverdue, today)}</p>}
         </div>
         {!isSettled && <Button variant="secondary" onClick={() => onPay(loan)}>{TEXTS.addPayment[loan.direction]}</Button>}
       </div>

@@ -92,3 +92,31 @@ test('una persona sin correo propio puede figurar como quien pagó, y no da acce
   assert.equal((await luca('select 1 from transactions where paid_by = $1', [dai.id])).length, 1)
   assert.equal((await ajeno('select 1 from transactions')).length, 0)
 })
+
+test('en un pago pendiente cuentan solo los pagos, y las cuotas necesitan fecha', async () => {
+  const { luca, ajeno } = await setup()
+  const add = (count, due) => luca(
+    `insert into loans (person_name, direction, amount_cents, currency, occurred_on, due_on, installments_count, moves_cash)
+     values ('Mati', 'we_owe', 9000000, 'ARS', '2026-12-01', $2, $1, false) returning id`, [count, due])
+  const [loan] = await add(6, '2027-01-10')
+  assert.deepEqual(await totals(luca), [])
+  await luca("insert into loan_payments (loan_id, amount_cents, occurred_on) values ($1, 1500000, '2027-01-10')", [loan.id])
+  assert.deepEqual((await totals(luca)).map((t) => [t.month, t.kind, t.total_cents]), [['2027-01-01', 'loan_out', 1_500_000]])
+  const [balance] = await luca('select paid_cents, installments_count, moves_cash from loan_balances')
+  assert.deepEqual(balance, { paid_cents: 1_500_000, installments_count: 6, moves_cash: false })
+  assert.equal((await ajeno('select 1 from loan_balances')).length, 0)
+  assert.equal((await ajeno('select 1 from loan_flows')).length, 0)
+  await failsWith(add(2, null), 'loans_installments_need_date')
+  await failsWith(add(61, '2027-01-10'), 'check constraint')
+})
+
+test('una copia anterior a las cuotas se restaura como préstamo en un pago', async () => {
+  const { luca } = await setup()
+  await luca(`insert into loans (person_name, direction, amount_cents, currency, occurred_on)
+              values ('Ana', 'we_owe', 100, 'ARS', '2026-12-01')`)
+  const [{ data }] = await luca('select export_backup() as data')
+  for (const loan of data.loans) { delete loan.installments_count; delete loan.moves_cash }
+  await luca('delete from loans')
+  await luca("select restore_backup($1, '2999-01-01')", [data])
+  assert.deepEqual(await luca('select installments_count, moves_cash from loans'), [{ installments_count: 1, moves_cash: true }])
+})
